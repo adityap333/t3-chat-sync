@@ -1,0 +1,14 @@
+[Unit]
+Description=Import agent chats into T3 Code
+After=t3code.service
+StartLimitIntervalSec=30min
+StartLimitBurst=4
+
+[Service]
+Type=oneshot
+# Skip quietly while T3 is stopped, instead of starting it.
+ExecCondition=/usr/bin/systemctl --user is-active --quiet t3code.service
+ExecStart=@NODE@ %h/.local/share/t3-chat-sync/sync.mjs --apply
+Restart=on-failure
+RestartSec=2min
+TimeoutStartSec=15min

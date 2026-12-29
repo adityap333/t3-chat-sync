@@ -1,0 +1,10 @@
+[Unit]
+Description=Run the T3 chat import hourly
+
+[Timer]
+OnStartupSec=3min
+OnCalendar=hourly
+Persistent=true
+
+[Install]
+WantedBy=timers.target
