@@ -51,6 +51,10 @@ sudo loginctl enable-linger "$USER"
 | Next run | `systemctl --user list-timers t3-chat-sync.timer` |
 | Recent output | `journalctl --user-unit t3-chat-sync.service -n 20` |
 | Turn off | `systemctl --user disable --now t3-chat-sync.timer` |
+| Clear a start-limit block | `systemctl --user reset-failed t3-chat-sync.service` |
+
+The service allows 10 starts in 30 minutes, manual and hourly together. Past that, systemd refuses to start it
+(`start-limit-hit`) until the window passes or you clear it with `reset-failed`.
 
 ## Limits (set by T3's importer, v0.1.18)
 
