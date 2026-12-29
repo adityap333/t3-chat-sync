@@ -2,7 +2,7 @@
 Description=Import agent chats into T3 Code
 After=t3code.service
 StartLimitIntervalSec=30min
-StartLimitBurst=4
+StartLimitBurst=10
 
 [Service]
 Type=oneshot
